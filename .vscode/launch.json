@@ -1,0 +1,34 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-AuthServiceApplication<com.cotizacionsa-auth-service>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.cotizacionsa.auth_service.AuthServiceApplication",
+            "projectName": "com.cotizacionsa-auth-service",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-CotizacionProyectoApplication<com.cotizacionsa-cotizacion-proyecto>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.cotizacionsa.cotizacion_proyecto.CotizacionProyectoApplication",
+            "projectName": "com.cotizacionsa-cotizacion-proyecto",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-CotizacionProyectoApplication<com.cotizacionsa-facturacion-service>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.cotizacionsa.facturacion_proyecto.CotizacionProyectoApplication",
+            "projectName": "com.cotizacionsa-facturacion-service",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

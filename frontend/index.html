@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Gestión de Cotizaciones</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+    }
+    .sidebar {
+      width: 250px;
+      background: #00b34f;
+      color: white;
+      height: 100vh;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px;
+      color: white;
+      text-decoration: none;
+      margin: 8px 0;
+      border-radius: 5px;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #008c3a;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+      background: #f0f2f5;
+    }
+    h1 {
+      color: #00b34f;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    th {
+      background: #e0e0e0;
+    }
+    form {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    input, select {
+      padding: 8px;
+      margin: 5px;
+      width: calc(100% - 20px);
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #00b34f;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #008c3a;
+    }
+    .cantidadProducto {
+      width: 50px;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Gestión</h2>
+    <a href="#" onclick="loadContent('clientes')" class="active">Clientes</a>
+    <a href="#" onclick="loadContent('productos')">Productos</a>
+    <a href="#" onclick="loadContent('cotizaciones')">Cotizaciones</a>
+    <a href="#" onclick="loadContent('facturacion')">Facturación</a>
+  </div>
+
+  <div class="content" id="content">
+    <!-- Aquí se cargará el contenido dinámico -->
+  </div>
+
+  <script>
+    // Datos simulados
+    let clientes = [
+      { id: 1, nombre: "Juan Pérez", email: "juan@mail.com" },
+      { id: 2, nombre: "Ana Torres", email: "ana@mail.com" }
+    ];
+    let productos = [
+      { id: 1, nombre: "Computadora", precio: 500 },
+      { id: 2, nombre: "Impresora", precio: 150 }
+    ];
+
+    let cotizaciones = [];
+    let facturas = [];
+
+    function loadContent(section) {
+      const content = document.getElementById("content");
+      document.querySelectorAll(".sidebar a").forEach(a => a.classList.remove("active"));
+      event.target.classList.add("active");
+
+      if (section === "clientes") {
+        renderClientes(content);
+      } else if (section === "productos") {
+        renderProductos(content);
+      } else if (section === "cotizaciones") {
+        renderCotizaciones(content);
+      } else if (section === "facturacion") {
+        renderFacturacion(content);
+      }
+    }
+
+    // ----------------- Clientes -----------------
+    function renderClientes(content) {
+      let tableRows = clientes.map(c => `
+        <tr><td>${c.id}</td><td>${c.nombre}</td><td>${c.email}</td></tr>
+      `).join("");
+
+      content.innerHTML = `
+        <h1>Clientes</h1>
+        <p>Lista y registro de clientes.</p>
+        <table>
+          <tr><th>ID</th><th>Nombre</th><th>Email</th></tr>
+          ${tableRows}
+        </table>
+
+        <form id="formCliente">
+          <h3>Registrar Cliente</h3>
+          <input type="text" id="nombreCliente" placeholder="Nombre" required>
+          <input type="email" id="emailCliente" placeholder="Email" required>
+          <button type="submit">Agregar Cliente</button>
+        </form>
+      `;
+
+      document.getElementById("formCliente").onsubmit = function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById("nombreCliente").value;
+        const email = document.getElementById("emailCliente").value;
+        clientes.push({ id: clientes.length + 1, nombre, email });
+        renderClientes(content);
+      };
+    }
+
+    // ----------------- Productos -----------------
+    function renderProductos(content) {
+      let tableRows = productos.map(p => `
+        <tr><td>${p.id}</td><td>${p.nombre}</td><td>$${p.precio}</td></tr>
+      `).join("");
+
+      content.innerHTML = `
+        <h1>Productos</h1>
+        <p>Lista y registro de productos.</p>
+        <table>
+          <tr><th>ID</th><th>Nombre</th><th>Precio</th></tr>
+          ${tableRows}
+        </table>
+
+        <form id="formProducto">
+          <h3>Registrar Producto</h3>
+          <input type="text" id="nombreProducto" placeholder="Nombre" required>
+          <input type="number" id="precioProducto" placeholder="Precio" required>
+          <button type="submit">Agregar Producto</button>
+        </form>
+      `;
+
+      document.getElementById("formProducto").onsubmit = function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById("nombreProducto").value;
+        const precio = parseFloat(document.getElementById("precioProducto").value);
+        productos.push({ id: productos.length + 1, nombre, precio });
+        renderProductos(content);
+      };
+    }
+
+    // ----------------- Cotizaciones -----------------
+    function renderCotizaciones(content) {
+      content.innerHTML = `
+        <h1>Cotizaciones</h1>
+        <form id="formCotizacion">
+          <h3>Crear Cotización</h3>
+          <label>Cliente:</label>
+          <select id="clienteSelect" required>
+            <option value="">Selecciona un cliente</option>
+            ${clientes.map(c => `<option value="${c.nombre}">${c.nombre}</option>`).join('')}
+          </select>
+          <label>Productos:</label>
+          ${productos.map(p => `
+            <div>
+              <input type="checkbox" class="productoCheckbox" value="${p.nombre}" data-id="${p.id}" data-precio="${p.precio}">
+              ${p.nombre} ($${p.precio})
+              Cantidad: <input type="number" class="cantidadProducto" data-id="${p.id}" value="1" min="1">
+            </div>
+          `).join('')}
+          <button type="button" onclick="generarCotizacion()">Generar Cotización</button>
+        </form>
+        <div id="resultadoCotizacion"></div>
+      `;
+    }
+
+    function generarCotizacion() {
+      const cliente = document.getElementById('clienteSelect').value;
+      const productosSeleccionados = [...document.querySelectorAll('.productoCheckbox:checked')];
+
+      if (!cliente || productosSeleccionados.length === 0) {
+        alert("Selecciona un cliente y al menos un producto.");
+        return;
+      }
+
+      let subtotal = 0;
+      const detalles = productosSeleccionados.map(prod => {
+        const cantidadInput = document.querySelector(`.cantidadProducto[data-id="${prod.dataset.id}"]`);
+        const cantidad = parseInt(cantidadInput.value);
+        const precio = parseFloat(prod.dataset.precio);
+        const totalProducto = precio * cantidad;
+        subtotal += totalProducto;
+        return { nombre: prod.value, precio, cantidad, total: totalProducto };
+      });
+
+      const impuesto = subtotal * 0.12;
+      const total = subtotal + impuesto;
+
+      const cotizacion = { cliente, detalles, subtotal, impuesto, total, fecha: new Date().toLocaleString() };
+      cotizaciones.push(cotizacion);
+      mostrarCotizacion(cotizacion);
+    }
+
+    function mostrarCotizacion(cotizacion) {
+      const div = document.getElementById('resultadoCotizacion');
+      div.innerHTML = `
+        <h3>Cotización para ${cotizacion.cliente}</h3>
+        <ul>
+          ${cotizacion.detalles.map(d => `<li>${d.nombre} x${d.cantidad}: $${d.total.toFixed(2)}</li>`).join('')}
+        </ul>
+        <p>Subtotal: $${cotizacion.subtotal.toFixed(2)}</p>
+        <p>IVA 12%: $${cotizacion.impuesto.toFixed(2)}</p>
+        <p><strong>Total: $${cotizacion.total.toFixed(2)}</strong></p>
+        <hr/>
+      `;
+    }
+
+    // ----------------- Facturación -----------------
+    function renderFacturacion(content) {
+      content.innerHTML = `
+        <h1>Facturación</h1>
+        <button onclick="generarFactura()">Generar Factura de última cotización</button>
+        <div id="resultadoFactura"></div>
+      `;
+    }
+
+    function generarFactura() {
+      if (cotizaciones.length === 0) {
+        alert("No hay cotizaciones para facturar.");
+        return;
+      }
+
+      const cotizacion = cotizaciones[cotizaciones.length - 1];
+      const factura = {
+        ...cotizacion,
+        numeroFactura: facturas.length + 1,
+        fechaFactura: new Date().toLocaleString()
+      };
+
+      facturas.push(factura);
+      mostrarFactura(factura);
+    }
+
+    function mostrarFactura(factura) {
+      const div = document.getElementById('resultadoFactura');
+      div.innerHTML = `
+        <h3>Factura #${factura.numeroFactura}</h3>
+        <p>Cliente: ${factura.cliente}</p>
+        <ul>
+          ${factura.detalles.map(d => `<li>${d.nombre} x${d.cantidad}: $${d.total.toFixed(2)}</li>`).join('')}
+        </ul>
+        <p>Subtotal: $${factura.subtotal.toFixed(2)}</p>
+        <p>IVA 12%: $${factura.impuesto.toFixed(2)}</p>
+        <p><strong>Total: $${factura.total.toFixed(2)}</strong></p>
+        <hr/>
+      `;
+    }
+
+    // ----------------- Inicial -----------------
+    loadContent("clientes");
+  </script>
+
+</body>
+</html>
